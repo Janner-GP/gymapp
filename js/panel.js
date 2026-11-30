@@ -1,4 +1,5 @@
 import { getMembers, createMember, deleteMember } from "./api.js";
+import { validateMember } from "./validators.js";
 
 const form = document.querySelector("#member-form");
 const submitBtn = document.querySelector("#submit-btn");
@@ -69,6 +70,12 @@ form.addEventListener("submit", async (event) => {
     birthDate: form.birthDate.value,
     plan: form.plan.value,
   };
+
+  const validation = validateMember(member);
+  if (!validation.ok) {
+    formMessage.textContent = validation.mensaje;
+    return;
+  }
 
   submitBtn.disabled = true; // evita el doble envío
   try {

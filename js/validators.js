@@ -4,6 +4,12 @@
 const VALID = { ok: true, mensaje: "" };
 const PLANS = ["Mensual", "Trimestral", "Anual"];
 
+/** Convierte "AAAA-MM-DD" en { year, month, day } sin problemas de zona horaria. */
+function parseDate(value) {
+  const [year, month, day] = value.split("-").map(Number);
+  return { year, month, day };
+}
+
 /** Fecha de hoy en formato "AAAA-MM-DD" (hora local). */
 function todayAsString(today = new Date()) {
   const month = String(today.getMonth() + 1).padStart(2, "0");
@@ -13,13 +19,14 @@ function todayAsString(today = new Date()) {
 
 /** Edad exacta en años, teniendo en cuenta mes y día. */
 export function calculateAge(birthDate, today = new Date()) {
-  const birth = new Date(birthDate);
-  let age = today.getFullYear() - birth.getFullYear();
+  const { year, month, day } = parseDate(birthDate);
+  let age = today.getFullYear() - year;
 
-  const monthDiff = today.getMonth() - birth.getMonth();
-  if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birth.getDate())) {
-    age--;
-  }
+  const currentMonth = today.getMonth() + 1; // getMonth() empieza en 0
+  const birthdayNotYet =
+    currentMonth < month || (currentMonth === month && today.getDate() < day);
+
+  if (birthdayNotYet) age--;
   return age;
 }
 

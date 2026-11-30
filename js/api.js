@@ -33,3 +33,8 @@ export function createMember(member) {
 export function deleteMember(id) {
   return request(`/members/${id}`, { method: "DELETE" });
 }
+
+export async function findMemberByDocument(document) {
+  const members = await request(`/members?document=${encodeURIComponent(document)}`);
+  return members[0] ?? null;
+}

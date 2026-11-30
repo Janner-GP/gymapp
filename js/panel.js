@@ -1,4 +1,4 @@
-import { getMembers, createMember, deleteMember } from "./api.js";
+import { getMembers, createMember, deleteMember, findMemberByDocument } from "./api.js";
 import { validateMember } from "./validators.js";
 
 const form = document.querySelector("#member-form");
@@ -79,6 +79,12 @@ form.addEventListener("submit", async (event) => {
 
   submitBtn.disabled = true; // evita el doble envío
   try {
+    const existing = await findMemberByDocument(member.document);
+    if (existing) {
+      formMessage.textContent = `Ya existe un socio con el documento ${member.document}.`;
+      return;
+    }
+
     await createMember(member);
     form.reset();
     await loadMembers();

@@ -38,3 +38,10 @@ export async function findMemberByDocument(document) {
   const members = await request(`/members?document=${encodeURIComponent(document)}`);
   return members[0] ?? null;
 }
+
+// ---------- Administradores ----------
+
+export async function findAdminByUser(user) {
+  const admins = await request(`/admins?user=${encodeURIComponent(user)}`);
+  return admins[0] ?? null;
+}

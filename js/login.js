@@ -1,5 +1,7 @@
 import { findAdminByUser } from "./api.js";
-import { saveSession } from "./auth.js";
+import { saveSession, redirectIfLogged } from "./auth.js";
+
+redirectIfLogged();
 
 const form = document.querySelector("#login-form");
 const submitBtn = document.querySelector("#login-btn");

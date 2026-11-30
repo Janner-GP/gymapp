@@ -1,13 +1,20 @@
 import { getMembers, createMember, deleteMember, findMemberByDocument } from "./api.js";
 import { validateMember } from "./validators.js";
+import { requireAuth, logout } from "./auth.js";
 
-init();
+// El guard se ejecuta ANTES de cargar cualquier dato.
+const session = requireAuth();
+if (session) init(session);
 
-function init() {
+function init(session) {
+  const greeting = document.querySelector("#greeting");
+  const logoutBtn = document.querySelector("#logout-btn");
   const form = document.querySelector("#member-form");
   const submitBtn = document.querySelector("#submit-btn");
   const statusEl = document.querySelector("#members-status");
   const listEl = document.querySelector("#members-list");
+
+  greeting.textContent = `Hola, ${session.user}`;
 
   // ---------- Render ----------
 
@@ -131,6 +138,20 @@ function init() {
       button.disabled = false;
       Swal.fire({ icon: "error", title: "Error", text: "No se pudo eliminar el socio." });
     }
+  });
+
+  // ---------- Cerrar sesión ----------
+
+  logoutBtn.addEventListener("click", async () => {
+    const result = await Swal.fire({
+      icon: "question",
+      title: "Cerrar sesión",
+      text: "¿Deseas salir de GymApp?",
+      showCancelButton: true,
+      confirmButtonText: "Sí, salir",
+      cancelButtonText: "Cancelar",
+    });
+    if (result.isConfirmed) logout();
   });
 
   loadMembers();

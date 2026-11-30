@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GymApp · Iniciar sesión</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body class="flex min-h-screen items-center justify-center bg-slate-900 px-4 text-slate-100">
+  <main class="w-full max-w-sm rounded-2xl bg-slate-800 p-8 shadow-xl">
+    <h1 class="mb-1 text-center text-3xl font-bold text-emerald-400">GymApp</h1>
+    <p class="mb-6 text-center text-sm text-slate-400">Panel de administración</p>
+
+    <form id="login-form" class="space-y-4" novalidate>
+      <div>
+        <label for="user" class="mb-1 block text-sm font-medium">Usuario</label>
+        <input id="user" name="user" type="text" autocomplete="username"
+          class="w-full rounded-lg border border-slate-600 bg-slate-900 px-3 py-2 focus:border-emerald-400 focus:outline-none" />
+      </div>
+      <div>
+        <label for="password" class="mb-1 block text-sm font-medium">Contraseña</label>
+        <input id="password" name="password" type="password" autocomplete="current-password"
+          class="w-full rounded-lg border border-slate-600 bg-slate-900 px-3 py-2 focus:border-emerald-400 focus:outline-none" />
+      </div>
+      <button id="login-btn" type="submit"
+        class="w-full rounded-lg bg-emerald-500 py-2 font-semibold text-slate-900 hover:bg-emerald-400 disabled:cursor-not-allowed disabled:opacity-50">
+        Iniciar sesión
+      </button>
+    </form>
+  </main>
+</body>
+</html>

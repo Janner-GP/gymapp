@@ -3,7 +3,7 @@
 Panel de administración para gestionar los socios de un gimnasio.
 Solo el administrador, después de iniciar sesión, puede inscribir, consultar y eliminar socios.
 
-> **Versión actual:** v1.0.0
+> **Versión actual:** v1.0.1
 > Proyecto de referencia del ejercicio **GymApp · Semana 1**.
 
 ## 📚 Documentación de clase

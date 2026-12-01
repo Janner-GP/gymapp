@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.0.1] - Documentación
+
+### Agregado
+- Carpeta `docs/` con el enunciado del ejercicio de la semana 1 y las guías de las sesiones 1 y 2.
+
 ## [1.0.0] - Semana 1
 
 ### Agregado
